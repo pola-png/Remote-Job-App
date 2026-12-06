@@ -113,11 +113,11 @@ Deno.serve(async (req) => {
   }
 
   try {
-    let limit = 20;
+    let limit = 10;
     try {
       const body = await req.json();
       if (body?.limit && typeof body.limit === "number") {
-        limit = Math.min(body.limit, 25); // Cap to 25 to guarantee completion within 150s timeout
+        limit = Math.min(body.limit, 12); // Cap to 12 to guarantee completion within 150s timeout
       }
     } catch {
       // Keep default limit if no JSON body passed
