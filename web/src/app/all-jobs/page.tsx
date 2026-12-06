@@ -17,6 +17,10 @@ export async function generateMetadata({
   return {
     title: `Complete Remote Jobs Directory (Page ${pageNum}) | Remote Jobs HQ`,
     description: `Browse our complete verified index of active remote jobs across Software Engineering, Product, Design, Data Science, Marketing, Sales, and Support.`,
+    robots: {
+      index: false,
+      follow: true,
+    },
     alternates: {
       canonical: canonicalUrl,
     },

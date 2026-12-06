@@ -106,13 +106,13 @@ export default async function HomePage({
 
         <div className="hero-content">
           <div className="hero-badge">
-            <Zap size={14} /> {formattedTotal} Active Remote Opportunities
+            <BookOpen size={14} /> Remote Career Coaching, Interview Prep & {formattedTotal} Curated Roles
           </div>
           <h1 className="hero-title">
-            Land Your Dream <span>Remote Career</span> Anywhere In The World
+            Master <span>Remote Hiring</span> &amp; Land Global Career Opportunities
           </h1>
           <p className="hero-subtitle">
-            Explore <strong>{formattedTotal}</strong> curated remote positions in software engineering, product, design, AI, data, marketing, and operations—complete with transparent salary benchmarks and in-depth distributed career guides.
+            In-depth career coaching playbooks, ATS resume frameworks, role-specific interview preparation, and transparent salary benchmarks—paired with <strong>{formattedTotal}</strong> curated remote openings worldwide.
           </p>
 
           {/* Visual Remote Work Highlights Strip */}
@@ -210,6 +210,120 @@ export default async function HomePage({
           </div>
         </div>
       </section>
+
+      {/* Editorial Section 1: In-Depth Remote Career Coaching Playbooks (Shown First Unless Searching) */}
+      {!searchQuery && (
+        <section style={{ marginTop: '2.5rem', marginBottom: '4rem' }}>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-end',
+              marginBottom: '1.75rem',
+              flexWrap: 'wrap',
+              gap: '1rem',
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  color: '#38BDF8',
+                  fontSize: '0.85rem',
+                  fontWeight: 700,
+                  marginBottom: '0.4rem',
+                }}
+              >
+                <BookOpen size={16} /> EXPERT CAREER COACHING &amp; PLAYBOOKS
+              </div>
+              <h2 style={{ fontSize: '1.85rem', fontWeight: 800 }}>
+                Remote Career Guides &amp; Distributed Interview Prep
+              </h2>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', maxWidth: '720px', marginTop: '0.25rem' }}>
+                Actionable 900–1,200+ word handbooks written by our distributed hiring and compensation analysts—decoding employer qualifications, portfolio checklists, resume formulas, and real interview answers.
+              </p>
+            </div>
+            <Link href="/guides" className="btn-primary" style={{ fontSize: '0.9rem' }}>
+              Explore All {CAREER_GUIDES.length} Playbooks <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gap: '1.5rem',
+            }}
+          >
+            {CAREER_GUIDES.slice(0, 9).map((guide) => (
+              <Link
+                key={guide.slug}
+                href={`/guides/${guide.slug}`}
+                style={{
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border-color)',
+                  borderRadius: '1.25rem',
+                  padding: '1.75rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  transition: 'all 0.2s ease',
+                }}
+              >
+                <div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      marginBottom: '0.85rem',
+                      fontSize: '0.78rem',
+                    }}
+                  >
+                    <span
+                      style={{
+                        background: 'rgba(56, 189, 248, 0.14)',
+                        color: '#38BDF8',
+                        padding: '0.2rem 0.65rem',
+                        borderRadius: '9999px',
+                        fontWeight: 700,
+                      }}
+                    >
+                      {guide.category}
+                    </span>
+                    <span style={{ color: 'var(--text-subtle)', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                      <Clock size={13} /> {guide.readTime}
+                    </span>
+                  </div>
+                  <h3 style={{ fontSize: '1.18rem', fontWeight: 700, lineHeight: '1.35', marginBottom: '0.65rem', color: '#F8FAFC' }}>
+                    {guide.title}
+                  </h3>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: '1.6', marginBottom: '1.25rem' }}>
+                    {guide.excerpt}
+                  </p>
+                </div>
+                <div
+                  style={{
+                    borderTop: '1px solid var(--border-color)',
+                    paddingTop: '0.9rem',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    fontSize: '0.82rem',
+                  }}
+                >
+                  <span style={{ color: 'var(--text-subtle)' }}>By {guide.author.name}</span>
+                  <span style={{ color: '#38BDF8', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                    Read Coaching Guide <ArrowRight size={14} />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Curated Job Feed (15 Featured & Latest Positions + See All Button) */}
       <section style={{ marginTop: '2rem' }}>
@@ -358,118 +472,6 @@ export default async function HomePage({
               <DollarSign size={16} /> Explore Salary Benchmarks
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* Editorial Section 1: In-Depth Remote Career Guides (High-Value Original Content for Users & AdSense) */}
-      <section style={{ marginBottom: '4.5rem' }}>
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-end',
-            marginBottom: '1.75rem',
-            flexWrap: 'wrap',
-            gap: '1rem',
-          }}
-        >
-          <div>
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                color: '#38BDF8',
-                fontSize: '0.85rem',
-                fontWeight: 700,
-                marginBottom: '0.4rem',
-              }}
-            >
-              <BookOpen size={16} /> EDITORIAL RESEARCH & PLAYBOOKS
-            </div>
-            <h2 style={{ fontSize: '1.85rem', fontWeight: 800 }}>
-              Remote Career Guides & Distributed Work Playbooks
-            </h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', maxWidth: '680px', marginTop: '0.25rem' }}>
-              Original, actionable handbooks authored by our distributed hiring and compensation analysts to help you land, negotiate, and thrive in remote roles.
-            </p>
-          </div>
-          <Link href="/guides" className="btn-secondary" style={{ fontSize: '0.9rem' }}>
-            Read All Career Guides <ArrowRight size={15} />
-          </Link>
-        </div>
-
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '1.5rem',
-          }}
-        >
-          {CAREER_GUIDES.slice(0, 6).map((guide) => (
-            <Link
-              key={guide.slug}
-              href={`/guides/${guide.slug}`}
-              style={{
-                background: 'var(--bg-card)',
-                border: '1px solid var(--border-color)',
-                borderRadius: '1.25rem',
-                padding: '1.75rem',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                transition: 'all 0.2s ease',
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    marginBottom: '0.85rem',
-                    fontSize: '0.78rem',
-                  }}
-                >
-                  <span
-                    style={{
-                      background: 'rgba(56, 189, 248, 0.14)',
-                      color: '#38BDF8',
-                      padding: '0.2rem 0.65rem',
-                      borderRadius: '9999px',
-                      fontWeight: 700,
-                    }}
-                  >
-                    {guide.category}
-                  </span>
-                  <span style={{ color: 'var(--text-subtle)', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                    <Clock size={13} /> {guide.readTime}
-                  </span>
-                </div>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 700, lineHeight: '1.35', marginBottom: '0.65rem', color: '#F8FAFC' }}>
-                  {guide.title}
-                </h3>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: '1.6', marginBottom: '1.25rem' }}>
-                  {guide.excerpt}
-                </p>
-              </div>
-              <div
-                style={{
-                  borderTop: '1px solid var(--border-color)',
-                  paddingTop: '0.9rem',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  fontSize: '0.82rem',
-                }}
-              >
-                <span style={{ color: 'var(--text-subtle)' }}>By {guide.author.name}</span>
-                <span style={{ color: '#38BDF8', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                  Read Guide <ArrowRight size={14} />
-                </span>
-              </div>
-            </Link>
-          ))}
         </div>
       </section>
 

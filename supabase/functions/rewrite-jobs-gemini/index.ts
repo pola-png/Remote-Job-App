@@ -35,9 +35,9 @@ async function callGemini(prompt: string): Promise<string> {
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
             generationConfig: {
-              temperature: 0.3,
+              temperature: 0.35,
               topP: 0.85,
-              maxOutputTokens: 850,
+              maxOutputTokens: 1200,
               thinkingConfig: { thinkingBudget: 0 },
             },
           }),
@@ -69,39 +69,38 @@ function cleanHtmlOrMarkdown(text: string): string {
 
 function buildPrompt(job: any): string {
   const cleanDesc = cleanHtmlOrMarkdown(job.description).slice(0, 2500);
-  return `You are a senior recruitment editor for a verified global remote job publication.
-Rewrite and elevate the following remote job posting into a neat, high-quality, comprehensive, and original job specification.
+  return `You are an expert Remote Career Coach for Remote Jobs HQ.
+Rather than copying or rewording the employer's job advertisement, write original, practical career coaching and application-preparation guidance for candidates targeting this role.
 
-Job Title: ${job.title}
-Company: ${job.company}
-Location: ${job.location || "Worldwide (100% Remote)"}
+Target Role: ${job.title}
+Hiring Organization: ${job.company}
+Remote Scope: ${job.location || "Worldwide (100% Remote)"}
 Category: ${job.category || "General"}
-Salary/Compensation: ${job.salary_range || "Competitive"}
+Disclosed Compensation: ${job.salary_range || "Not disclosed by employer"}
 
-Raw Job Description:
+Reference Vacancy Context (for understanding the role only—do NOT copy or simply rephrase):
 ${cleanDesc}
 
 Instructions:
-1. Your task is to act as a Job Information & Quality Assistant for Remote Jobs HQ.
-2. Clean, organize, and format the listing in professional Markdown with these sections:
-   ### Role Overview
-   (A clear, faithful overview of what the role entails, the team, and distributed work arrangements based strictly on the vacancy.)
+Structure your coaching guide in clean Markdown with these exact 4 sections:
 
-   ### Core Responsibilities
-   (Extract only duties and deliverables explicitly stated or directly supported by the employer. Do NOT fabricate extra responsibilities.)
+### Role Focus & Decoding Qualifications
+Explain what this type of role actually solves for a distributed team, why the key skills mentioned in the vacancy matter in practice, and how a candidate or career-switcher can demonstrate those competencies with real proof-of-work.
 
-   ### Qualifications & Requirements
-   (Extract only requirements, skills, and qualifications explicitly stated by the employer. Do NOT invent years of experience or credentials.)
+### Step-by-Step Preparation Checklist
+Provide an actionable pre-application checklist: specific tools to test, portfolio samples or work artifacts to prepare, and common screening assessments to practice before submitting an application.
 
-   ### Remote Work & Location Details
-   (State the remote scope, timezone alignment, and country eligibility based solely on the listing.)
+### Resume & Cover Note Framing Strategy
+Give concrete advice and 2–3 example resume bullet templates (focusing on measurable outcomes and asynchronous collaboration) showing how applicants can frame their past experience for this discipline.
 
-3. STRICT ACCURACY RULES:
-   - Accuracy is more important than length.
-   - Never invent salary figures or unverified perks.
-   - Never invent interview loops or hiring stages.
-   - Do NOT mention aggregator websites (Jobicy, Remotive, Himalayas, Arbeitnow, etc.).
-4. Output ONLY the clean markdown text without preamble or conversational remarks.`;
+### Remote Work & Interview Readiness
+Note the remote/timezone context from the listing and share practical preparation tips for typical screening questions and assessments in this field.
+
+STRICT RULES:
+- Act as an original career coach, NOT a job-ad summary. Do NOT copy-paste sentences from the vacancy.
+- Never invent unverified salary numbers, fake company perks, or claim insider knowledge of ${job.company}'s private interview loop.
+- Do NOT mention aggregator websites (Jobicy, Remotive, Himalayas, Arbeitnow, etc.).
+- Output ONLY the clean markdown text without preamble or conversational remarks.`;
 }
 
 function sleep(ms: number) {

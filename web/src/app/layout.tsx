@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Link from 'next/link';
 import CookieConsent from './components/CookieConsent';
+import AdSenseLoader from './components/AdSenseLoader';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://remotejobshq.online'),
@@ -98,14 +99,10 @@ export default function RootLayout({
             `,
           }}
         />
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3004467059794580"
-          crossOrigin="anonymous"
-        />
         <meta name="google-site-verification" content="f4X0tMifV0LsE0L8VXngAUCPyM6NY8INP4mRO5wr1Fc" />
       </head>
       <body>
+        <AdSenseLoader />
         <header className="navbar">
           <div className="container nav-container">
             <Link href="/" className="brand-logo">
