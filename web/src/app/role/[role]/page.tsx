@@ -110,6 +110,7 @@ export default async function RolePage({ params }: Props) {
         .from('job_postings')
         .select('*', { count: 'exact' })
         .eq('status', 'active')
+        .eq('is_ai_rewritten', true)
         .or(orFilter)
         .order('posted_timestamp', { ascending: false, nullsFirst: false })
         .limit(50);
@@ -125,6 +126,7 @@ export default async function RolePage({ params }: Props) {
         .from('job_postings')
         .select('*', { count: 'exact' })
         .eq('status', 'active')
+        .eq('is_ai_rewritten', true)
         .ilike('title', pattern)
         .order('posted_timestamp', { ascending: false, nullsFirst: false })
         .limit(50);
@@ -141,6 +143,7 @@ export default async function RolePage({ params }: Props) {
         .from('job_postings')
         .select('*', { count: 'exact' })
         .eq('status', 'active')
+        .eq('is_ai_rewritten', true)
         .order('posted_timestamp', { ascending: false, nullsFirst: false })
         .limit(20);
 

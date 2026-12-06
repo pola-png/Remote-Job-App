@@ -156,6 +156,7 @@ export default async function CategoryPage({ params }: Props) {
     .from('job_postings')
     .select('*', { count: 'exact' })
     .eq('status', 'active')
+    .eq('is_ai_rewritten', true)
     .eq('category', cat.name)
     .order('posted_timestamp', { ascending: false, nullsFirst: false })
     .limit(50);

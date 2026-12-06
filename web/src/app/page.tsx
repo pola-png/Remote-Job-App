@@ -30,6 +30,7 @@ async function getHomepageJobsAndCount(
       .from('job_postings')
       .select('*', { count: 'exact' })
       .eq('status', 'active')
+      .eq('is_ai_rewritten', true)
       .order('posted_timestamp', { ascending: false, nullsFirst: false })
       .range(0, 24);
 
@@ -48,6 +49,8 @@ async function getHomepageJobsAndCount(
       const { data: fallbackData, count: fallbackCount } = await supabase
         .from('job_postings')
         .select('*', { count: 'exact' })
+        .eq('status', 'active')
+        .eq('is_ai_rewritten', true)
         .range(0, 24);
       const valid = (fallbackData || []).filter(isAuthenticJobRow).slice(0, HOMEPAGE_JOBS_LIMIT).map(mapJobRow);
       return { jobs: valid, totalCount: fallbackCount || valid.length };

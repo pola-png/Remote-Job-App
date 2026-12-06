@@ -43,7 +43,8 @@ export default async function LocationPage({ params }: Props) {
   let query = supabase
     .from('job_postings')
     .select('*', { count: 'exact' })
-    .eq('status', 'active');
+    .eq('status', 'active')
+    .eq('is_ai_rewritten', true);
 
   if (
     rawLoc.toLowerCase() === 'worldwide' ||

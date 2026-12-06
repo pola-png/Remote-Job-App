@@ -57,6 +57,8 @@ async function getJobBySlug(rawSlug: string): Promise<RemoteJob | null> {
       .from('job_postings')
       .select('*')
       .eq('id', slug)
+      .eq('status', 'active')
+      .eq('is_ai_rewritten', true)
       .maybeSingle();
 
     if (directData) return mapJobRow(directData);
@@ -68,7 +70,11 @@ async function getJobBySlug(rawSlug: string): Promise<RemoteJob | null> {
       const firstWord = words[0];
       const lastWord = words[words.length - 1];
 
-      let query = supabase.from('job_postings').select('*');
+      let query = supabase
+        .from('job_postings')
+        .select('*')
+        .eq('status', 'active')
+        .eq('is_ai_rewritten', true);
       if (words.length >= 3) {
         query = query.or(`title.ilike.%${firstWord}%,company.ilike.%${lastWord}%`);
       } else {
@@ -82,6 +88,8 @@ async function getJobBySlug(rawSlug: string): Promise<RemoteJob | null> {
         const { data: fallbackList } = await supabase
           .from('job_postings')
           .select('*')
+          .eq('status', 'active')
+          .eq('is_ai_rewritten', true)
           .ilike('title', `%${firstWord}%`)
           .limit(40);
         if (fallbackList) candidateList = fallbackList;
@@ -152,12 +160,13 @@ async function getSimilarAndFallbackJobs(currentJob: RemoteJob, targetCount = 8)
       .split(/[^a-z0-9]+/)
       .filter((w) => w.length >= 3);
 
-    // 1. Fetch active jobs in the same category
+    // 1. Fetch active AI-rewritten jobs in the same category
     if (currentJob.category) {
       const { data: categoryData } = await supabase
         .from('job_postings')
         .select('*')
         .eq('status', 'active')
+        .eq('is_ai_rewritten', true)
         .eq('category', currentJob.category)
         .neq('id', currentJob.id)
         .order('posted_timestamp', { ascending: false, nullsFirst: false })
@@ -184,12 +193,13 @@ async function getSimilarAndFallbackJobs(currentJob: RemoteJob, targetCount = 8)
       }
     }
 
-    // 2. Backfill with latest active remote jobs if fewer than targetCount found
+    // 2. Backfill with latest active AI-rewritten remote jobs if fewer than targetCount found
     if (results.length < targetCount) {
       const { data: fallbackData } = await supabase
         .from('job_postings')
         .select('*')
         .eq('status', 'active')
+        .eq('is_ai_rewritten', true)
         .neq('id', currentJob.id)
         .order('posted_timestamp', { ascending: false, nullsFirst: false })
         .limit(20);

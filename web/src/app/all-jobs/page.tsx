@@ -43,6 +43,7 @@ export default async function AllJobsDirectoryPage({
     .from('job_postings')
     .select('*', { count: 'exact' })
     .eq('status', 'active')
+    .eq('is_ai_rewritten', true)
     .order('posted_timestamp', { ascending: false, nullsFirst: false });
 
   if (categoryFilter && categoryFilter !== 'ALL') {
